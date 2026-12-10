@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+.font-mono-heading {
+  font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.btn-orange-glow {
+  background: linear-gradient(180deg, #ff9950 0%, #f26522 100%);
+  box-shadow: 0 0 24px rgba(242, 101, 34, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-orange-glow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 32px rgba(242, 101, 34, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  filter: brightness(1.06);
+}
+
+.btn-orange-glow:active {
+  transform: translateY(0);
+}
+
+.card-dark-surface {
+  background: linear-gradient(180deg, rgba(24, 16, 12, 0.9) 0%, rgba(12, 10, 9, 0.95) 100%);
+  border: 1px solid rgba(255, 138, 61, 0.22);
+}
+
+.card-dark-surface:hover {
+  border-color: rgba(255, 138, 61, 0.48);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
