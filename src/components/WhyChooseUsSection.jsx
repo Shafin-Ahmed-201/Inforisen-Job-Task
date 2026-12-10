@@ -1,4 +1,5 @@
 import { SectionPill, StarSparkles } from './ui/SectionHeader';
+import bgGradient from '../assets/images/Bg-gradient.png';
 
 function FiveStars() {
   return (
@@ -14,20 +15,13 @@ function FiveStars() {
 
 export default function WhyChooseUsSection() {
   return (
-    <section
-      className="relative overflow-hidden py-16 sm:py-24"
-      style={{
-        background:
-          'linear-gradient(135deg, #1b0f06 0%, #3a1f0b 35%, #241307 65%, #0d0805 100%)',
-      }}
-    >
-      {/* Subtle diagonal light streaks */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-30"
-        style={{
-          backgroundImage:
-            'repeating-linear-gradient(25deg, rgba(255,138,61,0.12) 0px, rgba(255,138,61,0.12) 40px, transparent 40px, transparent 140px)',
-        }}
+    <section className="relative overflow-hidden bg-black py-16 sm:py-24">
+      {/* Background Gradient Image */}
+      <img
+        src={bgGradient}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
       />
 
       <div className="relative z-10 max-w-[1060px] mx-auto px-4 sm:px-6 lg:px-8">

@@ -15,7 +15,7 @@ import discordIcon from '../assets/images/discord-smm-panel-icon.png';
 import trafficIcon from '../assets/images/website-traffic-smm-panel-icon.png';
 import shopeeIcon from '../assets/images/shopee-smm-panel-icon.png';
 
-import heroWoman from '../assets/images/Hero-Image.png';
+import bestSmmImage from '../assets/images/best-smm-panel-for-facebook.png';
 
 const PLATFORMS = [
   {
@@ -277,35 +277,21 @@ export default function ServicesSection() {
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Visual Composition */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-[340px] flex items-center justify-center">
-                {/* Orange rounded folder/card backdrop */}
-                <div className="relative w-64 h-64 sm:w-72 sm:h-72 rounded-3xl bg-gradient-to-br from-[#ff9447] to-[#f25c05] shadow-[0_20px_60px_rgba(242,101,34,0.38)] flex items-center justify-center p-6">
-                  <img
-                    src={heroWoman}
-                    alt={activePlatform.name}
-                    className="w-full h-full object-contain drop-shadow-xl"
-                  />
-
-                  {/* Floating Active Platform Icon Badge */}
-                  <div className="animate-float-slow absolute -top-4 -right-4 w-20 h-20 rounded-2xl bg-[#110c09]/95 border border-[#ff8a3d]/50 shadow-[0_12px_30px_rgba(0,0,0,0.6)] flex items-center justify-center p-3">
+              <div className="relative w-full max-w-[400px] flex items-center justify-center">
+                <img
+                  src={bestSmmImage}
+                  alt={activePlatform.title}
+                  className="w-full h-auto object-contain drop-shadow-[0_20px_45px_rgba(242,101,34,0.28)]"
+                />
+                {activePlatform.id !== 'facebook' && (
+                  <div className="animate-float-slow absolute top-3 right-3 w-16 h-16 rounded-2xl bg-[#110c09]/95 border border-[#ff8a3d]/55 shadow-[0_12px_30px_rgba(0,0,0,0.65)] flex items-center justify-center p-2.5">
                     <img
                       src={activePlatform.icon}
                       alt={activePlatform.name}
-                      className="w-12 h-12 object-contain"
+                      className="w-10 h-10 object-contain"
                     />
                   </div>
-
-                  {/* Floating Heart / Engagement Badge */}
-                  <div className="absolute -top-3 -left-4 px-3 py-2 rounded-xl bg-white text-[#f25c05] font-bold text-xs shadow-xl flex items-center gap-1.5">
-                    <span>♥</span>
-                    <span>+24.8K</span>
-                  </div>
-
-                  {/* Floating Bottom Metrics Pill */}
-                  <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-[#120d09] border border-[#ff8a3d]/50 text-[11px] font-semibold text-[#ff8a3d] shadow-lg">
-                    {activePlatform.metrics[0].value} • {activePlatform.metrics[1].value}
-                  </div>
-                </div>
+                )}
               </div>
             </div>
 

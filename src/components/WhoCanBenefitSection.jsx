@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRightIcon, SectionPill, StarSparkles } from './ui/SectionHeader';
+import bggImage from '../assets/images/BGG.png';
 
 const BENEFIT_ITEMS = [
   {
@@ -39,23 +40,13 @@ export default function WhoCanBenefitSection() {
 
   return (
     <section className="relative overflow-hidden bg-black py-16 sm:py-24">
-      {/* Subtle Wavy Contour Lines Background */}
-      <svg
-        className="pointer-events-none absolute inset-0 w-full h-full opacity-20"
-        viewBox="0 0 1440 500"
-        fill="none"
-        preserveAspectRatio="none"
-      >
-        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-          <path
-            key={i}
-            d={`M-100 ${120 + i * 38} C 260 ${40 + i * 30}, 620 ${260 + i * 25}, 980 ${120 + i * 28} C 1220 ${25 + i * 20}, 1360 ${180 + i * 25}, 1540 ${110 + i * 30}`}
-            stroke="#ff8a3d"
-            strokeOpacity={0.18 - i * 0.015}
-            strokeWidth="1.2"
-          />
-        ))}
-      </svg>
+      {/* Wavy Contour Lines Background */}
+      <img
+        src={bggImage}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
+      />
 
       <div className="relative z-10 max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">

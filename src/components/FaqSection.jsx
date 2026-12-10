@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRightIcon, SectionPill, StarSparkles } from './ui/SectionHeader';
+import faqBgImage from '../assets/images/3b400dc60b5809e1050faf7199bb9a66dc115ae3.jpg';
 
 const FAQS = [
   {
@@ -36,14 +37,21 @@ export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section
-      id="faq"
-      className="relative overflow-hidden py-16 sm:py-24"
-      style={{
-        background:
-          'radial-gradient(circle at 22% 50%, rgba(242,101,34,0.18) 0%, rgba(16,12,18,0.95) 45%, #000000 100%)',
-      }}
-    >
+    <section id="faq" className="relative overflow-hidden bg-black py-16 sm:py-24">
+      {/* Background Image + Dark Vignette */}
+      <img
+        src={faqBgImage}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-35"
+      />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.28) 42%, rgba(0,0,0,0.82) 100%), linear-gradient(180deg, #000000 0%, transparent 16%, transparent 84%, #000000 100%)',
+        }}
+      />
       <div className="relative z-10 max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column */}
