@@ -1,4 +1,8 @@
 import { ArrowUpRightIcon, SectionPill } from './ui/SectionHeader';
+import starLeft from '../assets/images/Star 3.png';
+import starRight from '../assets/images/Star 2.png';
+import cardBgOne from '../assets/images/Rectangle 34624899.png';
+import cardBgTwo from '../assets/images/Rectangle 34624898.png';
 
 const STATS = [
   {
@@ -67,15 +71,20 @@ const STATS = [
   },
 ];
 
-function StatCard({ label, value, icon }) {
+function StatCard({ label, value, icon, bgImage }) {
   return (
-    <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#0d0907] px-6 py-7 text-center transition-all duration-300 hover:border-[#ff8a3d]/50 hover:-translate-y-0.5 group">
+     <div
+      className="relative overflow-hidden rounded-xl border border-white/10 bg-[#0d0907] px-6 py-7 text-center transition-all duration-300 hover:border-[#ff8a3d]/50 hover:-translate-y-0.5 group"
+      style={{
+        backgroundImage: `url(${bgImage})`,
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        backgroundSize: 'cover',
+      }}
+    >
       {/* Bottom warm radial glow */}
       <div
         className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 w-48 h-24 rounded-full opacity-55 group-hover:opacity-85 transition-opacity"
-        style={{
-          background: 'radial-gradient(circle, rgba(242,101,34,0.45) 0%, transparent 70%)',
-        }}
       />
       <div className="relative z-10 flex flex-col items-center">
         <div className="text-[#ff8a3d] mb-3">{icon}</div>
@@ -90,7 +99,15 @@ function StatCard({ label, value, icon }) {
 
 export default function StatsSection() {
   return (
-    <section className="relative overflow-hidden bg-black py-16 sm:py-24">
+    <section
+  className="relative overflow-hidden bg-black py-16 sm:py-24"
+  style={{
+    backgroundImage: `url(${starLeft}), url(${starRight})`,
+    backgroundPosition: 'left center, right center',
+    backgroundRepeat: 'no-repeat, no-repeat',
+    backgroundSize: 'auto 100%, auto 100%',
+  }}
+>
       {/* Side warm ambient glows */}
       <div
         className="pointer-events-none absolute -left-32 bottom-10 w-[420px] h-[420px] rounded-full opacity-35 blur-3xl"
@@ -140,16 +157,24 @@ export default function StatsSection() {
 
         {/* 4 Top Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
-          {STATS.slice(0, 4).map((stat) => (
-            <StatCard key={stat.label} {...stat} />
-          ))}
+          {STATS.slice(0, 4).map((stat, index) => (
+  <StatCard
+    key={stat.label}
+    {...stat}
+    bgImage={index % 2 === 0 ? cardBgOne : cardBgTwo}
+  />
+))}
         </div>
 
         {/* 2 Centered Bottom Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-[560px] mx-auto mb-12">
-          {STATS.slice(4).map((stat) => (
-            <StatCard key={stat.label} {...stat} />
-          ))}
+          {STATS.slice(4).map((stat, index) => (
+  <StatCard
+    key={stat.label}
+    {...stat}
+    bgImage={(index + 4) % 2 === 0 ? cardBgOne : cardBgTwo}
+  />
+))}
         </div>
 
         {/* Bottom CTA */}

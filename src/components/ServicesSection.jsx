@@ -16,6 +16,7 @@ import trafficIcon from '../assets/images/website-traffic-smm-panel-icon.png';
 import shopeeIcon from '../assets/images/shopee-smm-panel-icon.png';
 
 import bestSmmImage from '../assets/images/best-smm-panel-for-facebook.png';
+import bgImage from '../assets/images/BGGG.png';
 
 const PLATFORMS = [
   {
@@ -233,7 +234,16 @@ export default function ServicesSection() {
   };
 
   return (
-    <section id="services" className="relative bg-[#050403] py-16 sm:py-24 border-t border-white/5">
+      <section
+  id="services"
+  className="relative bg-[#050403] py-16 sm:py-24 border-t border-white/5"
+  style={{
+    backgroundImage: `url(${bgImage})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  }}
+>
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">

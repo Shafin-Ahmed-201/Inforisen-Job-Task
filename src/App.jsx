@@ -19,7 +19,7 @@ import Footer from './components/Footer';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-black text-white overflow-x-hidden">
+    <div className="min-h-screen bg-black text-white overflow-x-clip">
       <Navbar />
       <main>
         <HeroSection />

@@ -1,4 +1,6 @@
 import payWithEpsImg from '../assets/images/Group 2085665111.png';
+import bgc from '../assets/images/bgc.png';
+import payWithPayStation from '../assets/images/Frame 1984078009.png'
 
 const PAYSTATION_METHODS = [
   { name: 'VISA', render: <span className="text-[#1a73e8] font-extrabold italic text-base">VISA</span> },
@@ -154,50 +156,59 @@ export default function PaymentGatewaysSection() {
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* PayStation Box */}
         <div className="relative rounded-2xl border border-[#ff8a3d]/55 bg-[#090604] px-5 pt-10 pb-6 sm:px-8 sm:pt-12 sm:pb-8">
-          <div className="absolute -top-5 left-10 sm:left-14 bg-black px-4 py-1 flex items-center gap-2">
-            <div className="w-7 h-7 rounded-md bg-gradient-to-br from-[#a855f7] to-[#6366f1] flex items-center justify-center text-white font-bold text-xs">
-              P
-            </div>
-            <div>
-              <span className="block text-[9px] text-white/60 leading-none">Verified by</span>
-              <span className="font-display font-bold text-lg text-[#9ca3af] tracking-tight">
-                Pay<span className="text-xs font-normal">station</span>
-              </span>
-            </div>
+          <div className="absolute -top-15 left-10 sm:left-14 bg-black px-4 py-1 flex items-center gap-2">
+             <img
+              src={payWithPayStation}
+              alt="Pay With EPS"
+              className="h-9 sm:h-20 w-auto object-contain"
+            />
+
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
             {PAYSTATION_METHODS.map((m) => (
               <div
-                key={m.name}
-                title={m.name}
-                className="h-14 rounded-lg border border-[#ff8a3d]/30 bg-gradient-to-b from-[#17100b] to-[#0b0806] flex items-center justify-center px-2 hover:border-[#ff8a3d] transition-colors"
-              >
-                {m.render}
-              </div>
+  key={m.name}
+  title={m.name}
+  className="h-14 rounded-lg border border-[#ff8a3d]/30 flex items-center justify-center px-2 hover:border-[#ff8a3d] transition-colors"
+  style={{
+    backgroundImage: `url(${bgc})`,
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+    backgroundSize: 'cover',
+  }}
+>
+  {m.render}
+</div>
             ))}
           </div>
         </div>
 
         {/* EPS Box */}
         <div className="relative rounded-2xl border border-[#ff8a3d]/55 bg-[#090604] px-5 pt-10 pb-6 sm:px-8 sm:pt-12 sm:pb-8">
-          <div className="absolute -top-6 left-10 sm:left-14 bg-black px-4 py-1">
+          <div className="absolute -top-10 left-10 sm:left-14 bg-black px-4 py-1">
             <img
               src={payWithEpsImg}
               alt="Pay With EPS"
-              className="h-9 sm:h-10 w-auto object-contain"
+              className="h-9 sm:h-15 w-auto object-contain"
             />
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
             {EPS_METHODS.map((m) => (
               <div
-                key={m.name}
-                title={m.name}
-                className="h-14 rounded-lg border border-[#ff8a3d]/30 bg-gradient-to-b from-[#17100b] to-[#0b0806] flex items-center justify-center px-2 hover:border-[#ff8a3d] transition-colors"
-              >
-                {m.render}
-              </div>
+  key={m.name}
+  title={m.name}
+  className="h-14 rounded-lg border border-[#ff8a3d]/30 flex items-center justify-center px-2 hover:border-[#ff8a3d] transition-colors"
+  style={{
+    backgroundImage: `url(${bgc})`,
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+    backgroundSize: 'cover',
+  }}
+>
+  {m.render}
+</div>
             ))}
           </div>
         </div>

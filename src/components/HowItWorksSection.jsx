@@ -1,4 +1,5 @@
 import { ArrowUpRightIcon, LockIcon, SectionPill, StarSparkles } from './ui/SectionHeader';
+import worldMapBg from '../assets/images/World Map.png';
 
 const STEPS = [
   {
@@ -50,7 +51,15 @@ const STEPS = [
 
 export default function HowItWorksSection() {
   return (
-    <section className="relative overflow-hidden bg-black py-16 sm:py-24">
+      <section
+  className="relative overflow-hidden bg-black py-16 sm:py-24"
+  style={{
+    backgroundImage: `url(${worldMapBg})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  }}
+>
       {/* Subtle dotted world-orbit backdrop */}
       <div
         className="pointer-events-none absolute inset-0 opacity-20"

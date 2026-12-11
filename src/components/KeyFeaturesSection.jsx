@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { SectionPill, StarSparkles } from './ui/SectionHeader';
+import ellipseLeft from '../assets/images/Ellipse 1832.png';
+import ellipseRight from '../assets/images/Ellipse 1833.png';
 
 import apiIcon from '../assets/images/api-integration-smm-panel.png';
 import massOrderIcon from '../assets/images/massorder-smm-panel.png';
@@ -59,7 +61,16 @@ export default function KeyFeaturesSection() {
   const handleNext = () => setPage((p) => (p === FEATURE_PAGES.length - 1 ? 0 : p + 1));
 
   return (
-    <section id="features" className="relative bg-[#070504] py-16 sm:py-24">
+    <section
+  id="features"
+  className="relative bg-[#070504] py-16 sm:py-24"
+  style={{
+    backgroundImage: `url(${ellipseLeft}), url(${ellipseRight})`,
+    backgroundPosition: 'left bottom, right top',
+    backgroundRepeat: 'no-repeat, no-repeat',
+    backgroundSize: 'auto, auto',
+  }}
+>
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">

@@ -9,6 +9,7 @@ import orderStartIcon from '../assets/images/order-start-in-1-minute.png';
 import avgResponseIcon from '../assets/images/avg-response-under-5-minutes.png';
 import refundIcon from '../assets/images/refund-opportunity.png';
 import countrySpecificIcon from '../assets/images/country-specific-services.png';
+import bgImage from '../assets/images/Bg.png';
 
 const ADVANTAGES = [
   {
@@ -69,7 +70,15 @@ const ADVANTAGES = [
 
 export default function AdvantagesSection() {
   return (
-    <section className="relative overflow-hidden bg-black py-16 sm:py-24">
+    <section
+  className="relative overflow-hidden bg-black py-16 sm:py-24"
+  style={{
+    backgroundImage: `url(${bgImage})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  }}
+>
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
